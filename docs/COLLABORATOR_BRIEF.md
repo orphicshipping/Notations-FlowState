@@ -4,11 +4,21 @@
 there; do not maintain separate development branches unless the user requests one.
 See [AGENTS.md](../AGENTS.md) for the repository workflow.
 
-The Fluid-State Reconstruction Testbed (FSRT, the name the README and the code use) is a research toolkit for testing agreement between estimated states and declared physical relationships while retaining the evidence and every correction. Its development target is measurement-system diagnostics in fluid networks, including instrument drift, rating-curve errors and storage-model errors. Current real-data experiments demonstrate consistency checking, not validated causal diagnosis or degradation magnitude.
+The Fluid State Reconciliation Testbed (FSRT, the name the README and the package docstring
+both use; the distribution and the GitHub slug keep the older `reconstruction` spelling as a
+frozen identifier — see `tests/test_docs_claims.py`) is a research toolkit for testing agreement
+between estimated states and declared physical relationships while retaining the evidence and
+every correction. Its development target is measurement-system diagnostics in fluid networks, including instrument drift, rating-curve errors and storage-model errors. Current real-data experiments demonstrate consistency checking, not validated causal diagnosis or degradation magnitude.
 
 Start with the [README](../README.md) and [usage guide](USAGE.md). Read [Methods](METHODS.md) before interpreting scores or fault geometry, and [Roadmap](ROADMAP.md) before extending the scope. Current numerical claims belong in the generated [reports](../results/); [Results](RESULTS.md) preserves the research history.
 
-Development remains focused on fluids. The camera prototype delivers fixed-marker vertical image registration; general 3-D camera pose and odometry remain planned pending a specific experiment and geometric model. Telemetry timing and missingness are already represented through `arrival_t`, `mask` and `arrival_policy`. A mass-plus-energy cooling-loop experiment is a planned alternative to the river reach, not delivered thermal support. Its fault signatures need analysis after heat/storage nuisance and correlated measurement uncertainty are included; see the roadmap.
+Development remains focused on fluids. The camera prototype delivers fixed-marker vertical image registration; general 3-D camera pose and odometry remain planned pending a specific experiment and geometric model. Telemetry timing and missingness are already represented through `arrival_t`, `mask` and `arrival_policy`. The cooling design was taken up on its own terms rather than as an alternative: the river
+reach is built ([`results/muskingum_reach.md`](../results/muskingum_reach.md)) and the
+cooling manifold was studied as a procurement question before any hardware
+([`results/cooling_circuits.md`](../results/cooling_circuits.md)). Neither delivers thermal
+support. `cooling_circuits` declares a duty relation and computes what it would isolate;
+nothing is measured on an installed manifold, the form of the duty relation is not varied,
+and fouling is declared to conserve energy rather than found to. See the roadmap.
 
 ## Architecture
 
