@@ -52,9 +52,9 @@ jobs:
       - name: Build package
         run: uv build --python ${{ matrix.python }}
       - name: Run unit gate
-        run: uv run --frozen --python ${{ matrix.python }} --dev pytest -q -o addopts= -m "not slow and not extended"
+        run: uv run --frozen --python ${{ matrix.python }} --dev pytest -q -rs -o addopts= -m "not slow and not extended"
       - name: Run default suite
-        run: uv run --frozen --python ${{ matrix.python }} --dev pytest -q
+        run: uv run --frozen --python ${{ matrix.python }} --dev pytest -q -rs
 
   jspt-pin:
     name: JSPT pin comparison
@@ -66,13 +66,13 @@ jobs:
         with:
           version: '0.10.10'
       - name: Install the pinned JSPT extra
-        run: uv sync --python 3.13 --extra jspt --dev
+        run: uv sync --frozen --python 3.13 --extra jspt --dev
       # importorskip would turn a failed install into a vacuous pass, so the extra is
       # required to be importable before the marked tests are allowed to decide anything.
       - name: Require the extra to be present
-        run: uv run --python 3.13 --extra jspt python -c "import sensitivity; print(sensitivity.__file__)"
+        run: uv run --frozen --python 3.13 --extra jspt python -c "import sensitivity; print(sensitivity.__file__)"
       - name: Compare FSRT charts against the pinned JSPT law
-        run: uv run --python 3.13 --extra jspt --dev pytest -q -o addopts= -m jspt
+        run: uv run --frozen --python 3.13 --extra jspt --dev pytest -q -o addopts= -m jspt
 
   full-reproduction:
     if: github.event_name == 'workflow_dispatch' && inputs.full_reproduction
