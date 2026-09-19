@@ -36,16 +36,27 @@ CI runs that as its own job (`jspt-pin` in `.github/workflows/tests.yml`), separ
 the unit gate, so a network failure fetching the extra cannot take the main suite down
 with it — and so the pin is exercised rather than decorative.
 
-## Divergence with CSE, open
+## Three pins, one law — open
 
-CSE pins JSPT at `55d710e83e869682fc5efc5df1c553e5e09e9866`
-(`validation/jspt-pin-v1.json`, `docs/jspt-pin-v1.md`), nine commits after the SHA above
-on the same linear history. PLSR declares no JSPT pin file at all.
+| Repo | Pinned SHA | Declared in |
+|---|---|---|
+| FSRT (this repo) | `c0a01c1a` | `docs/JSPT_PIN.md`, `pyproject.toml`, `uv.lock` |
+| PLSR | `b957f701` | `results/cross_reference.md:5` — a generated report |
+| CSE | `55d710e8` | `validation/jspt-pin-v1.json`, `docs/jspt-pin-v1.md` |
 
-`push_covariance` is byte-identical between the two SHAs, so nothing numerical turns on
-the difference today. It is still a divergence in a law the firm keeps under one owner,
-and aligning it is a cross-repo decision, not a unilateral bump here. Earlier revisions
-of this file asserted "CSE / Lyapunov / geodesic take this same SHA from commit one";
-that is not the case and the sentence is withdrawn.
+All three lie on the same linear history, oldest to newest in that order:
+`git rev-list --count c0a01c1..55d710e` is **6**, and `b957f70` is the fifth of those six.
+
+Two things diverge, not one. The **SHA**: three consumers of one law, three values. And
+the **place**: a machine-readable validation artifact (CSE), prose (here), and a generated
+results file (PLSR). Only CSE's can be read by a tool.
+
+`push_covariance` is byte-identical across all three, so nothing numerical turns on it
+today. Aligning the SHA is a cross-repo decision, not a unilateral bump here; emitting
+this pin as a `validation/jspt-pin-v1.json` in CSE's schema is not, and is the cheaper
+half.
+
+Earlier revisions of this file asserted "CSE / Lyapunov / geodesic take this same SHA from
+commit one". That is not the case and the sentence is withdrawn.
 
 Keep `GaussianState`, masks, Joseph, and declaration here.
