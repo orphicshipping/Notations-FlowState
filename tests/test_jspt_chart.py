@@ -5,6 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+pytestmark = pytest.mark.jspt
+
 pytest.importorskip("sensitivity")
 from set_lcm.bridge.jspt import map_covariance
 from set_lcm.coordinates import AffineCoordinates
