@@ -33,6 +33,12 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with:
           version: '0.10.10'
+      # Every step below runs under --frozen, so a lockfile that no longer matches
+      # pyproject.toml fails them all at the first one, with an error about whatever that
+      # step was doing rather than about the lock. Say it here instead: this is what a new
+      # optional-dependency or a changed pin looks like when `uv lock` was not re-run.
+      - name: Check the lockfile matches pyproject
+        run: uv lock --check
       - name: Run quickstart
         run: uv run --frozen --python ${{ matrix.python }} python examples/quickstart.py
       - name: Run fluid measurement example

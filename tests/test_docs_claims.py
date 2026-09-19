@@ -446,15 +446,36 @@ def test_the_clone_command_names_the_repository_that_exists():
             f"no clone URL in the README matches the distribution name {DIST_NAME!r}; found {sorted(set(urls))}")
 
 
-def test_the_package_docstring_and_the_readme_title_are_the_same_project():
-    def squashed(text):
-        return _re.sub(r"[^a-z0-9]", "", text.lower())
+# The project NAME and the distribution IDENTIFIER deliberately differ, for exactly the
+# reason the `fsre-` schema strings do (see the frozen-identifier block below).
+#
+# The README's opening paragraph exists to deny visual reconstruction -- FSRT is not 3DGS,
+# not NeRF, not a PDE fluid solver -- so the project is named RECONCILIATION. The
+# distribution name, the GitHub slug, every clone URL in the docs, and this repository's
+# member entry in CSE's `invariant-corpus-index-v1.json` all still read `reconstruction`.
+# Renaming those to match the prose would break the clone commands and the firm's
+# cross-repo index for appearance, which is the destructive fix again.
+#
+# So the split is declared rather than drifted: the NAME must agree wherever it is prose,
+# and the IDENTIFIER is pinned by value so a tidy-looking rename fails loudly here first.
+PROJECT_NAME = "Fluid State Reconciliation Testbed"
 
-    headline = _set_lcm.__doc__.splitlines()[0]
+
+def test_the_package_docstring_and_the_readme_title_are_the_same_project():
+    """One project name, written the same way in both places a reader meets it first.
+
+    This previously asked that the title contain every word of the distribution name, which
+    made the title and the identifier a single string. They are not one string, and binding
+    them made the README unable to stop calling itself reconstruction."""
+    headline = _set_lcm.__doc__.splitlines()[0].rstrip(".")
     title = README_RAW.splitlines()[0].lstrip("# ").strip()
-    for word in DIST_NAME.split("-"):
-        assert word in squashed(headline), (word, headline)
-        assert word in squashed(title), (word, title)
+    assert headline == title, (headline, title)
+    assert title.startswith(PROJECT_NAME), (PROJECT_NAME, title)
+
+
+def test_the_distribution_identifier_is_frozen_and_does_not_follow_the_project_name():
+    """Pinned by value, not derived from the name: the whole point is that they differ."""
+    assert DIST_NAME == "fluid-state-reconstruction-testbed"
 
 
 def test_one_acronym_everywhere():

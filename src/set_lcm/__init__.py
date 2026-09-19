@@ -1,4 +1,4 @@
-"""Fluid State Reconstruction Testbed (FSRT).
+"""Fluid State Reconciliation Testbed (FSRT).
 
 Subpackages:
     set_lcm.schema       typed envelopes (Observation, ConstraintSet, StateEstimate, Status)
