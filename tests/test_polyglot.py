@@ -70,7 +70,13 @@ def test_no_invented_independence_default():
 def test_existing_reconcile_result_is_consumed_without_reestimating():
     from set_lcm.lcm import reconcile
     _,c=inputs()
-    state=reconcile(np.array([52.,46.]),np.array([[4.,3.],[3.,9.]]),c,mode='hard',hold=True,threshold=1.,stat=9.)
+    state=reconcile(np.array([52.,46.]),np.array([[4.,3.],[3.,9.]]),c,mode='hard',hold=True,threshold=1.,stat=9.,t=1.,model_version='synthetic-two-tank-v1')
     p=export(state,c)
     assert p['case']['baseline']==[-2.]
     assert p['covariance_matrix'][0][:2]==[4.,3.]
+
+
+def test_undeclared_model_identity_is_refused():
+    state,constraint=inputs(); state.model_version=""
+    with pytest.raises(ValueError,match="identifier"):
+        export(state,constraint)
