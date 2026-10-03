@@ -20,7 +20,7 @@ conservation and covariance mathematics. Evidence, operation specifications,
 execution attempts and verification records remain distinct. The repository URL,
 package imports, recorded evidence, numerical contracts and licence are unchanged.
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
 [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
@@ -46,6 +46,18 @@ The `daf` package, `set_lcm.bridge.daf` interface, recorded source URLs, and
 acquisition commit pins retain their historical identities. The new tool
 name does not change the evidence or imply that these experiments were rerun
 against its current revision.
+
+## Organization
+
+**Notation Systems Inc** is the parent organization.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics and interactive worlds. |
+| **Notations Manufacturing** | Industrial design, materials and manufacturing systems. |
+| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+
+This repository contributes fluid state reconstruction and simulation experiments to **Notations Laboratories**, supporting industrial and interactive simulation applications across the divisions.
 
 ## Guarded reconstruction workflow
 
