@@ -416,10 +416,10 @@ def test_the_pre_correction_value_is_kept_and_kept_labelled():
 # ---------------------------------------------------------------------------
 # the project's own name
 #
-# It had drifted into three variants at once -- the repository called itself one thing, the
-# README another, and the packaging a third -- and the README's clone command named a
-# repository that does not exist. Nothing checked it, so nothing caught it. These derive every
-# spelling from the packaging name and require the rest to agree.
+# The public tool, canonical repository, scientific provider and distribution have distinct
+# names. Check their declared mappings rather than renaming stable package identifiers to
+# match the public tool. Clone commands must use the repository declared in project metadata
+# and enter the directory that Git creates.
 # ---------------------------------------------------------------------------
 
 import re as _re
@@ -433,17 +433,17 @@ README_RAW = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 
 
 def test_the_clone_command_names_the_repository_that_exists():
-    """A clone command is the one line a new reader runs first. It named a repository that is
-    not there: the owner had moved, the name had not."""
-    urls = [u.removesuffix(".git")
-            for u in _re.findall(r"github\.com/[\w.-]+/([\w.-]+)", README_RAW)]
-    assert urls, "the README should show how to clone the project"
-    for slug in set(urls):
-        if slug.lower().replace("-", "") == DIST_NAME.replace("-", ""):
-            break
-    else:
-        raise AssertionError(
-            f"no clone URL in the README matches the distribution name {DIST_NAME!r}; found {sorted(set(urls))}")
+    repository = _PYPROJECT["project"]["urls"]["Repository"].rstrip("/")
+    slug = repository.removeprefix("https://github.com/")
+    assert slug != repository, "project Repository must declare a GitHub owner/repository"
+    clone = _re.search(
+        rf"^git clone {_re.escape(repository)}(?:\.git)?\ncd ([^\n]+)$",
+        README_RAW, flags=_re.MULTILINE,
+    )
+    assert clone is not None, "README clone and cd commands must use the canonical repository"
+    assert clone.group(1) == slug.rsplit("/", 1)[-1], "cd must enter Git's clone directory"
+    for surface in ("Implementation repository", "GitHub repository"):
+        assert f"| {surface} | `{slug}` |" in README_RAW
 
 
 def test_the_package_docstring_and_the_readme_title_are_the_same_project():
@@ -454,7 +454,15 @@ def test_the_package_docstring_and_the_readme_title_are_the_same_project():
     title = README_RAW.splitlines()[0].lstrip("# ").strip()
     for word in DIST_NAME.split("-"):
         assert word in squashed(headline), (word, headline)
-        assert word in squashed(title), (word, title)
+    public_name = _re.search(r"^\| User-facing name \| \*\*(.+?)\*\* \|$",
+                             README_RAW, flags=_re.MULTILINE)
+    assert public_name is not None, "README must declare the public tool identity"
+    assert title == public_name.group(1)
+    assert f"| User-facing micro-tool | {title} |" in README_RAW
+    provider, acronym = _re.fullmatch(r"(.+) \(([A-Z]+)\)\.", headline).groups()
+    assert f"| Scientific provider | {acronym} ({provider}) |" in README_RAW
+    assert f"| Installable project | `{DIST_NAME}` |" in README_RAW
+    assert f"| Existing provider and import | {provider} / {acronym}; `{_set_lcm.__name__}` |" in README_RAW
 
 
 def test_one_acronym_everywhere():
