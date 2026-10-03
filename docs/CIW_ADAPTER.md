@@ -156,7 +156,7 @@ Innovation axes contain only present channels; missing measurements retain null
 values and false masks rather than becoming estimates relabeled as observations.
 Full within-snapshot correlation is preserved. Independence between prior,
 observation and declared total is asserted by the caller and remains outside
-what numerical lineage establishes. See the [Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+what numerical lineage establishes. See the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 Every generated artifact declares its stage, full source/state orders, observed
 mask, reference meaning, independence assumptions and shared dependencies.

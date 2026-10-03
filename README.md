@@ -1,8 +1,28 @@
-# Fluid State Reconstruction Testbed (FSRT)
+# Flow Reconstructor
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+**Estimate measured fluid-network state and retain disagreements with declared conservation balances.**
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Flow Reconstructor** |
+| Proposed NET operation | `flow.reconstruct` |
+| Implementation repository | `Fluid-State-Reconstruction-Testbed` |
+| Existing provider and import | Fluid State Reconstruction Testbed / FSRT; `set_lcm` |
+| Current boundary | Measurement-based fluid-network estimation and guarded balance reconciliation; the existing CIW adapter is a narrower two-reservoir snapshot operation |
+
+`flow.reconstruct` is the agreed friendly operation target. It does not rename
+the existing CIW operation IDs or establish a newly registered alias. Use the
+runnable examples and adapter contract below. This is **not a CFD solver,
+volumetric reconstruction tool or game-fluid renderer**.
+
+NET retains session composition and dispatch; FSRT retains its estimation,
+conservation and covariance mathematics. Evidence, operation specifications,
+execution attempts and verification records remain distinct. The repository URL,
+package imports, recorded evidence, numerical contracts and licence are unchanged.
+
+Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Check whether measurements in a fluid network agree with a declared physical balance.**
 
@@ -10,8 +30,9 @@ This is **not** visual reconstruction of a fluid volume. It is not a 3DGS / NeRF
 
 | Surface | Name |
 |---|---|
-| Public name | FSRT (Fluid State Reconstruction Testbed) |
-| GitHub repository | `giasonpooni/Fluid-State-Reconstruction-Testbed` |
+| User-facing micro-tool | Flow Reconstructor |
+| Scientific provider | FSRT (Fluid State Reconstruction Testbed) |
+| GitHub repository | `atomtrapping/Notations-FlowState` |
 | Installable project | `fluid-state-reconstruction-testbed` |
 | Import | `set_lcm` (historical: state estimate + linear constraint matching) |
 
@@ -19,12 +40,26 @@ FSRT is a Python research toolkit for water levels, flow gauges and storage meas
 
 The aim is to help investigate degrading measurements: **when did the readings stop agreeing, what could explain the difference, and what can this sensor arrangement actually detect?**
 
-The upstream acquisition component is now named
-[Provenance-Preserving Data Acquisition](https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition).
+The upstream acquisition component is now presented as
+[Data Intake / Provenance-Preserving Data Acquisition](https://github.com/atomtrapping/Notations-Data-Intake).
 The `daf` package, `set_lcm.bridge.daf` interface, recorded source URLs, and
-acquisition commit pins retain their historical identities. The new repository
+acquisition commit pins retain their historical identities. The new tool
 name does not change the evidence or imply that these experiments were rerun
 against its current revision.
+
+## Organization
+
+**Notation Systems Inc** is the parent organization: a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
+
+The company's development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution, from materials and machines to interactive worlds.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
+
+**Repository role:** Flow Reconstructor contributes measurement based fluid network estimation and conservation balance reconciliation to **Notations Laboratories**. It supports development toward measured physical simulation and industrial process understanding. Additional flow models and interactive applications require their own implementation and validation; gameplay state remains separate from measurement evidence.
 
 ## Guarded reconstruction workflow
 
@@ -48,7 +83,7 @@ Estimator specifications can disable reconciliation or select explicit feedback;
 this drawing does not imply that every run corrects its state. The record keeps
 pre-correction estimates, residuals and correction status. Disagreement is not
 unique fault attribution. The single-snapshot CIW operation is a narrower
-contract, described below and in the [Instrumentation diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
+contract, described below and in the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## A practical example
 
@@ -67,7 +102,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and a che
 The checkout is about 50 MB. Most of that is committed NOAA/USGS replay fixtures under `data/` and generated reports under `results/`. The quickstart does not read `data/` and makes no network requests.
 
 ```bash
-git clone https://github.com/giasonpooni/Fluid-State-Reconstruction-Testbed.git
+git clone https://github.com/atomtrapping/Notations-FlowState.git
 cd Fluid-State-Reconstruction-Testbed
 uv run --frozen --python 3.13 python examples/quickstart.py
 ```

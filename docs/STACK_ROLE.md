@@ -3,15 +3,15 @@
 Notation Systems develops computational instrumentation and evidence infrastructure for industrial and cyber-physical systems.
 **Fluid State Reconstruction Testbed (FSRT)** owns supported **fluid-state
 estimation, balance residuals and guarded reconciliation**.
-[Notations Engineering Terminal (NET)](https://github.com/giasonpooni/Notations-Engineering-Terminal)
+[Notations Engineering Terminal (NET)](https://github.com/atomtrapping/Notations-Systems-Terminal)
 is the programmable scientific controller when FSRT participates in a composed
 investigation. NET's existing Python package and session remain `ciw`; FSRT's
 import remains `set_lcm` and its installable project remains
 `fluid-state-reconstruction-testbed`.
 
-The [stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md)
+The [stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md)
 locates components and distinguishes implemented paths from specifications.
-The [NET controller decision](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/2dcdfe1b793ec97bf034442c0195db41df8209f2/docs/NET_CONTROLLER_BOUNDARY.md)
+The [NET controller decision](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/2dcdfe1b793ec97bf034442c0195db41df8209f2/docs/NET_CONTROLLER_BOUNDARY.md)
 is pinned to the companion architecture review, not an approved runtime pin.
 
 ## Relationship to NET
@@ -55,8 +55,8 @@ NET / ciw registered operation and pinned runtime
 
 NET verifies the approved source/runtime binding. FSRT does not select a new
 pin or repeat upstream RCI calibration. The NET
-[adapter guide](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/177b8f000df791d33ec612d80c1b81c4f681e306/docs/ADAPTERS.md)
-and [covariance guide](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/177b8f000df791d33ec612d80c1b81c4f681e306/docs/COVARIANCE.md)
+[adapter guide](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/177b8f000df791d33ec612d80c1b81c4f681e306/docs/ADAPTERS.md)
+and [covariance guide](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/177b8f000df791d33ec612d80c1b81c4f681e306/docs/COVARIANCE.md)
 document the RCI -> FSRT -> JSPT workflow; these links pin the reviewed
 documentation rather than upgrading its provider dependencies.
 
