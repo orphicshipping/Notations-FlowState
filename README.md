@@ -6,7 +6,7 @@
 | --- | --- |
 | User-facing name | **Flow Reconstructor** |
 | Proposed NET operation | `flow.reconstruct` |
-| Implementation repository | `Fluid-State-Reconstruction-Testbed` |
+| Implementation repository | `atomtrapping/Notations-FlowState` |
 | Existing provider and import | Fluid State Reconstruction Testbed / FSRT; `set_lcm` |
 | Current boundary | Measurement-based fluid-network estimation and guarded balance reconciliation; the existing CIW adapter is a narrower two-reservoir snapshot operation |
 
@@ -17,8 +17,9 @@ volumetric reconstruction tool or game-fluid renderer**.
 
 NET retains session composition and dispatch; FSRT retains its estimation,
 conservation and covariance mathematics. Evidence, operation specifications,
-execution attempts and verification records remain distinct. The repository URL,
-package imports, recorded evidence, numerical contracts and licence are unchanged.
+execution attempts and verification records remain distinct. The current repository
+URL is declared below; package imports, recorded evidence, numerical contracts
+and licence retain their existing identities.
 
 Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
@@ -103,7 +104,7 @@ The checkout is about 50 MB. Most of that is committed NOAA/USGS replay fixtures
 
 ```bash
 git clone https://github.com/atomtrapping/Notations-FlowState.git
-cd Fluid-State-Reconstruction-Testbed
+cd Notations-FlowState
 uv run --frozen --python 3.13 python examples/quickstart.py
 ```
 
