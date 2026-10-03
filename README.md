@@ -167,3 +167,15 @@ uv run --frozen --python 3.13 --dev pytest -q
 ## License
 
 FSRT is available under the [MIT License](LICENSE).
+
+## Instrument role
+
+[Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) coordinates supported work. FlowState retains its estimation, conservation and covariance mathematics. ESM/State Ledger retains evidence admission; Notations Gaming develops interactive worlds, simulation technology and digital IP with separate creative state and approval. [Current organization](#organization).
+
+## Research profile
+
+**Question:** when do model constraints clarify a measurement disagreement, and when do they hide uncertainty or leave competing explanations unresolved?
+
+Use controlled faults, held-out operating regimes, correlated calibration and real-record replay to test that question. Retain failures and ambiguities; distinguish detection, isolation, uncertainty calibration and model adequacy. A reduced system must preserve external flows, timing, correlations and boundary assumptions needed by the balance.
+
+Measure accepted diagnostic usefulness alongside total review effort, runtime and data movement. Python/Julia/Rust/C++ and CUDA comparisons need separately implemented providers, matched numerical contracts and identified hardware. [Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
