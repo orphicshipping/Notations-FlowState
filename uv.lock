@@ -31,7 +31,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "jacobian-sensitivity-propagation-testbed", marker = "extra == 'jspt'", git = "https://github.com/giasonpooni/Jacobian-Sensitivity-Propagation-Testbed.git?rev=c0a01c1a27f10b099ac200c7e83b0f03187ee4d2" },
+    { name = "jacobian-sensitivity-propagation-testbed", marker = "extra == 'jspt'", git = "https://github.com/atomtrapping/Notations-Sensitivity-Testbed.git?rev=c0a01c1a27f10b099ac200c7e83b0f03187ee4d2" },
     { name = "numpy", specifier = ">=2.0" },
 ]
 provides-extras = ["jspt"]
@@ -51,7 +51,7 @@ wheels = [
 [[package]]
 name = "jacobian-sensitivity-propagation-testbed"
 version = "0.1.0"
-source = { git = "https://github.com/giasonpooni/Jacobian-Sensitivity-Propagation-Testbed.git?rev=c0a01c1a27f10b099ac200c7e83b0f03187ee4d2#c0a01c1a27f10b099ac200c7e83b0f03187ee4d2" }
+source = { git = "https://github.com/atomtrapping/Notations-Sensitivity-Testbed.git?rev=c0a01c1a27f10b099ac200c7e83b0f03187ee4d2#c0a01c1a27f10b099ac200c7e83b0f03187ee4d2" }
 dependencies = [
     { name = "numpy" },
 ]
