@@ -1,6 +1,6 @@
 {
   "description": "FSRT: check fluid-network measurements against declared physical balances and estimate system state. Not visual fluid reconstruction.",
-  "homepage": "https://github.com/giasonpooni/Fluid-State-Reconstruction-Testbed",
+  "homepage": "https://github.com/atomtrapping/Notations-FlowState",
   "topics": [
     "data-reconciliation",
     "state-estimation",
