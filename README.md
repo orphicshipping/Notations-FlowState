@@ -22,7 +22,7 @@ package imports, recorded evidence, numerical contracts and licence are unchange
 
 Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Check whether measurements in a fluid network agree with a declared physical balance.**
 
@@ -32,7 +32,7 @@ This is **not** visual reconstruction of a fluid volume. It is not a 3DGS / NeRF
 |---|---|
 | User-facing micro-tool | Flow Reconstructor |
 | Scientific provider | FSRT (Fluid State Reconstruction Testbed) |
-| GitHub repository | `giasonpooni/Fluid-State-Reconstruction-Testbed` |
+| GitHub repository | `atomtrapping/Notations-FlowState` |
 | Installable project | `fluid-state-reconstruction-testbed` |
 | Import | `set_lcm` (historical: state estimate + linear constraint matching) |
 
@@ -41,7 +41,7 @@ FSRT is a Python research toolkit for water levels, flow gauges and storage meas
 The aim is to help investigate degrading measurements: **when did the readings stop agreeing, what could explain the difference, and what can this sensor arrangement actually detect?**
 
 The upstream acquisition component is now presented as
-[Data Intake / Provenance-Preserving Data Acquisition](https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition).
+[Data Intake / Provenance-Preserving Data Acquisition](https://github.com/atomtrapping/Notations-Data-Intake).
 The `daf` package, `set_lcm.bridge.daf` interface, recorded source URLs, and
 acquisition commit pins retain their historical identities. The new tool
 name does not change the evidence or imply that these experiments were rerun
@@ -83,7 +83,7 @@ Estimator specifications can disable reconciliation or select explicit feedback;
 this drawing does not imply that every run corrects its state. The record keeps
 pre-correction estimates, residuals and correction status. Disagreement is not
 unique fault attribution. The single-snapshot CIW operation is a narrower
-contract, described below and in the [Instrumentation diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
+contract, described below and in the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## A practical example
 
@@ -102,7 +102,7 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and a che
 The checkout is about 50 MB. Most of that is committed NOAA/USGS replay fixtures under `data/` and generated reports under `results/`. The quickstart does not read `data/` and makes no network requests.
 
 ```bash
-git clone https://github.com/giasonpooni/Fluid-State-Reconstruction-Testbed.git
+git clone https://github.com/atomtrapping/Notations-FlowState.git
 cd Fluid-State-Reconstruction-Testbed
 uv run --frozen --python 3.13 python examples/quickstart.py
 ```

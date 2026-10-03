@@ -8,11 +8,11 @@ requires-python = ">=3.12"
 dependencies = ["numpy>=2.0"]
 
 [project.urls]
-Repository = "https://github.com/giasonpooni/Fluid-State-Reconstruction-Testbed"
+Repository = "https://github.com/atomtrapping/Notations-FlowState"
 
 [project.optional-dependencies]
 jspt = [
-  "jacobian-sensitivity-propagation-testbed @ git+https://github.com/giasonpooni/Jacobian-Sensitivity-Propagation-Testbed.git@c0a01c1a27f10b099ac200c7e83b0f03187ee4d2",
+  "jacobian-sensitivity-propagation-testbed @ git+https://github.com/atomtrapping/Notations-Sensitivity-Testbed.git@c0a01c1a27f10b099ac200c7e83b0f03187ee4d2",
 ]
 
 [dependency-groups]
